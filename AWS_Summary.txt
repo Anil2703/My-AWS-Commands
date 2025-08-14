@@ -1,0 +1,82 @@
+Goal:
+    To build Highly Available/Scalable/Reliable/Secure cloud infrastructure for containerized applications
+    using AWS from scratch.
+
+Services:
+    EC2: On-Demand/Reserved/Dedicated/Spot
+         Launch EC2Instance/ChooseImage/Assign SG/ VPC/Subnet/Assign PublicIP/AWS keypair/LaunchInstance
+         Create AMI
+         Play with Security Groups
+         Connection b/w 2 Instances using private IP
+         SelfReferencing SG
+
+    S3: Create General Purpose Bucket/ Add Files/ Objects
+        Presigned URL
+        Block Public Access Off under permissions/ Create Bucket Policy/ Policy Generator/Access S3 URL
+        Edit policy/particular format
+        Object Structure
+        Caching/Encryption(Self-Managed/Keys)
+
+    IAM:
+        Policy/Users/UserGroups/Roles
+        Centralized Access Management/Granular Permissions/ Least Privilege Principle/ Identity Federation/ MFA
+
+        Policy: Set of permissions written in Json File
+                Users: Our Users
+                UserGroups: Users will be part of UserGroups
+                Roles: Role is provide access for one service to another service(EX: EC2 to S3)
+
+        1. Create User/ Login with IAM User/ EC2 Dashboard/ No permissiont to view
+        2. Create UserGroup/ Add user to group/ Group permissions/Add Policy/EC2 FullAccess
+           User will be able to view/Launch Instances
+        3. Try to Connect EC2/ Failure/ Add Policy EC2 Instance Connect
+        4. Now able to access All Instances/Restrict Prod Instance/ Create InlinePolicy/ Deny Rule/
+           Specify ARN Name/Now User can't access Prod Instance
+        5. Launch new EC2 Instance/AWS s3 ls/ Nothing Visible/Go to Roles/Create Role/ S3FullAccess/EC2-->
+           ModifyIAMRole/Attach/ AWS s3 ls from EC2/ Accesses S3 now.
+        6. Local Development/Go to Users/Create Access ID/ Install AWS CLI in local/ AWS Configure
+           /Provide AccessID/SecretKey/Region/Output/ Should be able to access AWS s3 from local
+        7. S3 SDK Demo/ Keep Rotating Secret Keys monthly.
+
+    RDS:
+        Create RDS/Connect from EC2/ Automatic Snapshot/ Take Snapshot/ Delete DB/ Restore from Snapshot
+        Multi-AZ DB/ Read Replica/ Connect to ReadReplica EP from EC2/ Only Read Works
+
+    ALB:
+        Create EC2 Instances/ Create TargetGroups/ Create ALB/ Assign SG To Instances,ALB/ Open App-SG to ALB-SG/
+        ALB-EDIT Rules/ Default-400/ New Rule/ PathBasedRouting/ Select TG/ Add all Rules/
+        Start EC2 Instances/ Test ALB/ routed to Induvidual EC2 per each request
+        Can't use Single IP to access each instance/So use ALB and TG to route requests by using one EP of ALB.
+
+    CloudFront:
+        Content Delivery Network
+        Can expose S3 Buckets/ Without PublicAccess - Off/
+        Create Distribution/ Provide S3 or ALB/ Update OAC(Objects Access Control)/ Default Object/ Update All permissions/ Use Distribution URL to Access
+        Changes Made to Content/ HTML/ Create Invalidation/ Changes Reflects
+        Usages/ Reducing Hops b/w edge locations/ Uses Amazon's Internal Network/ No Network latency
+        Add Optional CName/ Request Certificate/ Verify HostedZone/ Create Record
+
+    Route R53:
+        Buy Domain Name
+
+    VPC:
+        Logically Isolated Network Environment with in AWS cloud where you can launch AWS Resources in a Customizable Virtual Network.
+        Features: Subnets/ RouteTables/ Internet Gateway/ NAT Gateway/ CIDR Blocks(Classless Inter Domain Routing)
+        CIDR/ 10.0.0.1/24/
+        Detach InternetGateway/ Launch EC2/ Curl google doesn't work/
+        Launch EC2/ Disable AssignPublic IP/ EC2 connect Disabled
+        Custom VPC Creation/ Create VPC/ VPC and more/ VPC Name/ CIDR Block/ Number of Availability Zones/ Number of public subnets/ Number of private Subnets/
+
+
+
+
+
+
+
+
+
+
+
+
+
+

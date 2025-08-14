@@ -1,0 +1,17 @@
+EC2:
+1. sudo yum install docker java postgresql15 -y
+2. sudo systemctl start docker.service
+3. sudo systemctl enable docker
+4. sudo usermod -aG docker ec2-user
+5. sudo docker run hello-world
+6. sudo docker run -p 80:80 nginx
+
+RDS:
+1. psql -U postgres -h anilsdb-ft.ckrcsmyqc99z.us-east-1.rds.amazonaws.com
+2. SELECT datname FROM pg_database;
+3. create database mydb;
+4. \c mydb;
+5. CREATE TABLE customer (id SERIAL PRIMARY KEY, name VARCHAR(50));
+6. INSERT INTO customer (name) VALUES (‘Anil’), (‘Rocky’);
+
+
